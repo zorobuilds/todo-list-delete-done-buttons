@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState,useEffect } from 'react'
 import Todo from './Todo.jsx'
 import { Usercontext } from './Context.jsx'
 import Addtodo from './Addtodo.jsx';
@@ -9,6 +9,7 @@ function App() {
   const [showAddTodo, setShowAddTodo] = useState(false);
   const [array,setarray]=useState([]);
   const [done, setdone] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   
 
   
@@ -27,7 +28,7 @@ function App() {
     const updatedkeys=array.filter((e)=>e.id!==id)
     setarray(updatedkeys)
   }
-  const h=document.querySelector("html").classList;
+  
   function toggle(){
     h.remove("light","dark")
     h.add("dark")
@@ -48,7 +49,43 @@ function App() {
   })
   setarray(zoro)
   }
+
   
+  useEffect(function(){
+    
+    const arr=localStorage.getItem("obito");
+    console.log('prev data ==',arr)
+    const arr1=JSON.parse(arr);
+    console.log('prev data in array ==',arr1)
+    if (arr1.length>0){
+      console.log('if statmenet ran ,,,')
+
+      const zoro=arr1[arr1.length - 1].Num;
+      console.log(zoro)
+      setRowNumber(zoro+1);
+      setarray(arr1)
+      setLoaded(true)
+    }else{
+      console.log('else has ran,,,,')
+      setarray([])
+      setRowNumber(1)
+      setLoaded(true)
+  }
+    
+  },[])
+  
+  useEffect(function(){
+    if(loaded){
+      let str=JSON.stringify(array)
+    console.log('data saved ==',array)
+    console.log("String data saved==", JSON.stringify(array));
+    localStorage.setItem("obito",str)
+     
+    }
+  },[array])
+
+  
+
   
 
   return (
